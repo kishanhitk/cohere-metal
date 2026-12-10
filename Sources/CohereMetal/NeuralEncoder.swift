@@ -46,6 +46,7 @@ final class NeuralEncoder {
             do {
                 let config = MLModelConfiguration()
                 config.computeUnits = .cpuAndNeuralEngine
+                guard #available(macOS 15, iOS 18, *) else { throw EngineError.needsMacOS26 }
                 config.functionName = "b\(bucket)"
                 let m = try MLModel(contentsOf: url, configuration: config)
                 let mel = try MLMultiArray(shape: [NSNumber(value: bucket), 128], dataType: .float32)

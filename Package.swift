@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "cohere-metal",
-    platforms: [.macOS("15.0"), .iOS("18.0")],
+    platforms: [.macOS("14.0"), .iOS("18.0")],
     products: [
         .library(name: "CohereMetal", targets: ["CohereMetal"]),
         .executable(name: "cohere-metal", targets: ["cohere-metal"]),
