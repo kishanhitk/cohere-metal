@@ -242,14 +242,14 @@ One row of the CTC head that times words (`aux_ctc.heads.8`, the row for the Gre
 ## Layout
 
 ```
-Sources/CohereMetal/    the engine: Engine.swift (the passes), Kernels.metal (every GPU kernel), Model.swift (weights);
-                        word timestamps in AlignmentHeads.swift + Alignment.metal (GPU) and WordTimes.swift (CPU)
+Sources/CohereMetal/    the engine: Engine.swift (the passes), Shaders/Kernels.metal (every GPU kernel), Model.swift (weights);
+                        word timestamps in AlignmentHeads.swift + Shaders/Alignment.metal (GPU) and WordTimes.swift (CPU)
 Sources/cohere-metal/   the CLI
 tools/export.py         Hugging Face model -> weights.bin + index.json + vocab.json + alignment.json
 tools/reference.py      fp32 PyTorch reference over the exported weights
 tools/export_coreml.py  the optional Neural Engine encoder -> encoder.mlmodelc (see "The Neural Engine encoder")
 tools/build_compact.sh  the 200 MB model (see "Smaller models"): calibrate, then tools/export_compact.py;
-                        it runs in CompactEngine.swift + Compact.metal
+                        it runs in CompactEngine.swift + Shaders/Compact.metal
 bench/                  LibriSpeech download, runners and scoring
 ```
 

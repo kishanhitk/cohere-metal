@@ -120,7 +120,7 @@ public final class CompactEngine {
         buffer = buf
 
         // Compile Compact.metal
-        guard let url = Bundle.module.url(forResource: "Compact", withExtension: "metal") else {
+        guard let url = Bundle.module.url(forResource: "Compact", withExtension: "metal", subdirectory: "Shaders") else {
             throw EngineError.missingKernels
         }
         let lib = try dev.makeLibrary(source: String(contentsOf: url, encoding: .utf8), options: GPU.metal4Options())

@@ -12,7 +12,10 @@ let package = Package(
     targets: [
         .target(
             name: "CohereMetal",
-            resources: [.copy("Kernels.metal"), .copy("Alignment.metal"), .copy("Compact.metal")]
+            // The engine compiles the shader sources at run time for Metal 4. Xcode 26
+            // compiles a .metal resource even with .copy, at this package's macOS 14
+            // target, which has no tensor ops; it copies a folder resource as it is.
+            resources: [.copy("Shaders")]
         ),
         .executableTarget(name: "cohere-metal", dependencies: ["CohereMetal"]),
         .testTarget(name: "CohereMetalTests", dependencies: ["CohereMetal"]),
