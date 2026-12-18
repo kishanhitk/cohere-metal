@@ -202,7 +202,7 @@ extension Engine {
         }
     }
 
-    private func encodeOneBeamForward(_ pass: Pass, bs: BeamState, kvSlot: Int, beamIdx: Int, S: Int, rows: Int) {
+    func encodeOneBeamForward(_ pass: Pass, bs: BeamState, kvSlot: Int, beamIdx: Int, S: Int, rows: Int) {
         let dc = cfg.decoder, DD = dc.dim
         let qkvN = (dc.heads + 2 * dc.kv_heads) * dc.head_dim
         var sBytes = Int32(S), eps = Float(dc.eps), maxT3Bytes = Int32(maxT3), M = Int32(rows)
